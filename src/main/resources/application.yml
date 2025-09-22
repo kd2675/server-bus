@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: server-bus
+  profiles:
+    active: local
+    group:
+      local: local
+      test: test
+      dev: dev
+      prod: prod
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true  # ? ??? endpoint ???? ???
+  health:
+    defaults:
+      enabled: true
+    redis:
+      enabled: false  # Redis ????? ????

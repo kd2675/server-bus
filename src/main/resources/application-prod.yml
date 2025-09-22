@@ -1,0 +1,9 @@
+spring:
+  config:
+    import: "configserver:http://server-config-10220:10220"
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        initial-interval: 1000
+        max-attempts: 6

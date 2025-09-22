@@ -1,0 +1,27 @@
+server:
+  port: 20230
+
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    config:
+      enabled: false
+  kafka:
+    bootstrap-servers: kimd0.iptime.org:29092
+    consumer:
+      group-id: business-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.trusted.packages: "*"
+      spring.json.value.default.type: "com.server.bus.payloads.KafkaPayloadVO"
+
+eureka:
+  client:
+    enabled: false
