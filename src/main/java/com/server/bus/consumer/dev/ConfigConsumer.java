@@ -1,7 +1,8 @@
-package com.server.bus.consumer;
+package com.server.bus.consumer.dev;
 
-import com.server.bus.payloads.KafkaPayloadVO;
 import lombok.extern.slf4j.Slf4j;
+import org.example.core.vo.KafkaPayloadVO;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
@@ -9,20 +10,9 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
+@Profile("dev")
 public class ConfigConsumer {
-    @KafkaListener(
-            topics = "test",
-            groupId = "group_1"
-    )
-    public void listen(Object data) {
-        log.info("Received Message in group_1: {}", data);
-    }
-
-    @KafkaListener(
-            topics = "business.events",
-            groupId = "business-group",
-            containerFactory = "kafkaListenerContainerFactory"
-    )
+    @KafkaListener(topics = "test", groupId = "test-monitor")
     public void onMessage(KafkaPayloadVO payload,
                           @Header(KafkaHeaders.RECEIVED_KEY) String key,
                           @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
@@ -31,8 +21,8 @@ public class ConfigConsumer {
         // throw new RuntimeException("test"); // 실패→DLT 흐름 테스트 용도
     }
 
-    @KafkaListener(topics = "business.events.DLT", groupId = "business-dlt-monitor")
-    public void onDltMessage(Object payload,
+    @KafkaListener(topics = "test.DLT", groupId = "test-dlt-monitor")
+    public void onDltMessage(KafkaPayloadVO payload,
                              @Header(KafkaHeaders.RECEIVED_KEY) String key,
                              @Header(KafkaHeaders.ORIGINAL_TOPIC) String originalTopic,
                              @Header(KafkaHeaders.EXCEPTION_FQCN) String exceptionFqcn,

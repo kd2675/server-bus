@@ -9,10 +9,10 @@ spring:
     config:
       enabled: false
   kafka:
-    bootstrap-servers: kimd0.iptime.org:29092
+    bootstrap-servers: kimd0.iptime.org:9092
     consumer:
-      group-id: business-group
-      auto-offset-reset: earliest
+      group-id: server-bus-local
+      auto-offset-reset: latest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
     producer:
@@ -20,7 +20,7 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
     properties:
       spring.json.trusted.packages: "*"
-      spring.json.value.default.type: "com.server.bus.payloads.KafkaPayloadVO"
+      spring.json.value.default.type: "org.example.core.vo.KafkaPayloadVO"
 
 eureka:
   client:
