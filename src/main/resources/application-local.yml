@@ -11,7 +11,7 @@ spring:
   kafka:
     bootstrap-servers: kimd0.iptime.org:9092
     consumer:
-      group-id: server-bus-local
+      group-id: group_local
       auto-offset-reset: latest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer

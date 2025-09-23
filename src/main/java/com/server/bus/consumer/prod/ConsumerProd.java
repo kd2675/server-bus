@@ -1,4 +1,4 @@
-package com.server.bus.consumer.dev;
+package com.server.bus.consumer.prod;
 
 import lombok.extern.slf4j.Slf4j;
 import org.example.core.vo.KafkaPayloadVO;
@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-@Profile("dev")
-public class ConfigConsumer {
-    @KafkaListener(topics = "test", groupId = "test-monitor")
+@Profile("prod")
+public class ConsumerProd {
+    @KafkaListener(topics = "test", groupId = "${spring.kafka.consumer.group-id}_monitor")
     public void onMessage(KafkaPayloadVO payload,
                           @Header(KafkaHeaders.RECEIVED_KEY) String key,
                           @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
@@ -21,7 +21,7 @@ public class ConfigConsumer {
         // throw new RuntimeException("test"); // 실패→DLT 흐름 테스트 용도
     }
 
-    @KafkaListener(topics = "test.DLT", groupId = "test-dlt-monitor")
+    @KafkaListener(topics = "test.DLT", groupId = "${spring.kafka.consumer.group-id}_dlt_monitor")
     public void onDltMessage(KafkaPayloadVO payload,
                              @Header(KafkaHeaders.RECEIVED_KEY) String key,
                              @Header(KafkaHeaders.ORIGINAL_TOPIC) String originalTopic,
