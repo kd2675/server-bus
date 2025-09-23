@@ -27,7 +27,7 @@ public class ConsumerDev {
 
     @KafkaListener(topics = "test.DLT", groupId = "${spring.kafka.consumer.group-id}_dlt_monitor")
     public void onDltMessage(@Payload KafkaPayloadVO payload,
-                             @Header(KafkaHeaders.RECEIVED_KEY) String key,
+                             @Header(value = KafkaHeaders.RECEIVED_KEY, required = false) String key,
                              @Header(KafkaHeaders.ORIGINAL_TOPIC) String originalTopic,
                              @Header(KafkaHeaders.EXCEPTION_FQCN) String exceptionFqcn,
                              @Header(KafkaHeaders.EXCEPTION_MESSAGE) String exceptionMessage) {
