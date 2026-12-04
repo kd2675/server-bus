@@ -5,6 +5,12 @@ spring:
   config:
     activate:
       on-profile: local
+  data:
+    redis:
+      port: ${SERVER_BUS_REDIS_PORT:6379}
+      host: ${SERVER_BUS_REDIS_HOST:127.0.0.1}
+  session:
+    store-type: redis
   cloud:
     config:
       enabled: false

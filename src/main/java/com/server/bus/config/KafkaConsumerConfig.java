@@ -8,6 +8,7 @@ import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,11 +40,13 @@ public class KafkaConsumerConfig {
     @Bean
     public ConcurrentKafkaListenerContainerFactory<String, Object> kafkaListenerContainerFactory(
             ConsumerFactory<String, Object> cf,
-            KafkaTemplate<String, Object> dltTemplate // DLT 발행용
+            KafkaTemplate<String, Object> dltTemplate, // DLT 발행용
+            @Value("${spring.kafka.listener.auto-startup:true}") boolean autoStartup
     ) {
         var factory = new ConcurrentKafkaListenerContainerFactory<String, Object>();
         factory.setConsumerFactory(cf);
         factory.setConcurrency(3); // 파티션 수와 인스턴스/스레드 합을 고려해 결정
+        factory.setAutoStartup(autoStartup);
 
         // 재시도 후 실패 시 DLT로
         var recoverer = new DeadLetterPublishingRecoverer(dltTemplate,

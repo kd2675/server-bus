@@ -1,0 +1,15 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: server-bus-test
+  profiles:
+    active: local
+  kafka:
+    listener:
+      auto-startup: false
+
+eureka:
+  client:
+    enabled: false
